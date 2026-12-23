@@ -122,6 +122,13 @@ Automatic switching could bring back the third call's problem, where noise trigg
 
 The boAt facts come from the [warranty page](https://www.boat-lifestyle.com/pages/warranty) and [refund policy](https://www.boat-lifestyle.com/policies/refund-policy), read on 23 December 2026. For a real order, only the warranty tool decides.
 
+After this call the prompt was also trained on two more things. None of it has been retested.
+
+- **Product knowledge:** the full range by product line, what boAt does not sell, the extended warranty for website purchases, and the support line.
+- **Unusual questions:** she answers the real question in one warm, clever line and matches the caller's mood. She never jokes with an upset caller, and a joke never overrides a safety rule.
+
+These facts come from boAt's store listing, [warranty terms](https://www.boat-lifestyle.com/pages/contact-us) and [support page](https://www.boat-lifestyle.com/pages/support), read on 23 December 2026.
+
 ## Still unproven
 
 The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini. The current prompt and model have not been run in Chat or by voice yet.
