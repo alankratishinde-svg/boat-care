@@ -12,7 +12,7 @@ Riya is an inbound voice agent for Bolna. It verifies the caller, checks the war
 | Real class API, lookup tools only | 21 of 21 match the mock |
 | Booking and ticket tools on the real API | Not run |
 | Bolna Chat, typed conversations | 7 sessions, 16 lookups, no bookings or tickets. [What we found and fixed](evidence/IMPROVEMENTS.md) |
-| Bolna voice calls | Pending. See [eval-set.csv](eval-set.csv). `NOT RUN` means exactly that |
+| Bolna voice calls | One trial call failed and led to [fixes](evidence/IMPROVEMENTS.md#first-voice-call), not yet retested. Test cases pending. See [eval-set.csv](eval-set.csv). `NOT RUN` means exactly that |
 
 These are four separate kinds of evidence. Local tests check the rules. Chat checks the hosted agent's decisions in text. Only voice calls can prove speech, speed and how a call ends. Details: [READINESS.md](READINESS.md).
 

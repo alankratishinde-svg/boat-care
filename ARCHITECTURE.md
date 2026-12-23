@@ -11,7 +11,7 @@ flowchart LR
 
 The language model follows one [system prompt](bolna/system-prompt.md) and calls the class API directly. Nothing in this repository sits in the live call path. The dashboard and tests only review calls.
 
-The agent uses Bolna's cascaded voice engine: speech to text, then the language model, then text to speech. Temperature is 0.2. The call ends by prompt, after 20 seconds of silence, or at 180 seconds. All settings are in [bolna/SETUP.md](bolna/SETUP.md).
+The agent uses Bolna's cascaded voice engine: speech to text, then the language model, then text to speech. Temperature is 0.2. The call ends by prompt, after 20 seconds of silence, or at 300 seconds. All settings are in [bolna/SETUP.md](bolna/SETUP.md).
 
 ## Call flow
 

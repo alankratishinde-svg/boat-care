@@ -12,7 +12,9 @@ The live agent already exists. These files match its tested configuration. Use t
 | Languages | English by default, Hindi by request or detection, Hinglish through the prompt |
 | Hangup | By prompt, using [hangup-prompt.txt](hangup-prompt.txt) |
 | Silence limit | 20 seconds |
-| Call limit | 180 seconds |
+| Call limit | 300 seconds |
+| Linear delay | 700 ms, so callers can pause while reading out a number |
+| Words needed to interrupt | 1, so single digits are not ignored |
 
 An older agent with the same name has an ID ending `e326`. Do not use it.
 
@@ -29,4 +31,4 @@ Run cases 2 to 10, 12, 13, 14 and 16 before 1 and 15. Cases 1 and 15 book the sa
 
 After each web call, fill `eval-set.csv`: `web_call_result` (`PASS` or `FAIL`), date and latency. Latency is caller stops speaking to first agent audio, in milliseconds. Never copy a Chat result into these columns. Then run `npm test`.
 
-Listen to one handoff to the end. The last word must not be cut and the call must end by itself. Watch the 180-second limit: a slow happy path could be cut off before the replacement number is read.
+Listen to one handoff to the end. The last word must not be cut and the call must end by itself. The call limit is 300 seconds.

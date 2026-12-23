@@ -44,6 +44,20 @@ The local checker now flags a summary with a missing part, ticket wording before
 
 The first prompt is in the [first commit](https://github.com/alankratishinde-svg/boat-care/blob/2f93052/bolna/system-prompt.md). The current one is [here](../bolna/system-prompt.md). Versions in between were not saved.
 
+## First voice call
+
+At 12:13 PM on 23 December 2026 the agent made one real phone call. It failed. It was a free conversation, not one of the test cases, so every voice result in the log still says NOT RUN.
+
+| What happened | Cause | Change | Tested again? |
+|---|---|---|---|
+| The agent cut in while the caller read out a number | It waited only 300 ms after a pause | Linear delay raised to 700 ms | No |
+| Many single digits never reached the agent | The caller had to say two words to interrupt. Bolna marked shorter speech "Not sent to agent" | Limit lowered to one word | No |
+| It kept asking for the whole number again | The prompt did not say how to handle a number given in pieces | It now joins the pieces and says only "Go on" | No |
+| It did not answer "Where are you calling from?" at first | No rule for this | It now answers that first | No |
+| The call was cut off at 3 minutes | The call limit was 180 seconds | Raised to 300 seconds | No |
+
+Lowering the limit to one word has a cost: background noise can now interrupt the agent more easily.
+
 ## Still unproven
 
-No voice call result is recorded yet. That leaves a successful booking, a successful ticket, spoken order numbers, sound quality, the automatic end of a call and reply speed.
+No test case has been run by voice yet. That leaves a successful booking, a successful ticket, spoken order numbers, sound quality, the automatic end of a call and reply speed.

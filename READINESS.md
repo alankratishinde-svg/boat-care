@@ -11,7 +11,7 @@
 | Class API, four lookup tools | PASS, 21 of 21 | `evidence/class-api-lookups.txt`. Real calls on 23 December 2026, compared with the mock. First run had 4 differences, all placeholder warranty dates in the mock, now corrected. Slow record took about 4.6 s | None |
 | Class API, `book_replacement` and `raise_ticket` | NOT RUN | These write data | Test through Bolna |
 | Bolna Chat | PARTIAL | `evidence/chat-sessions.csv`: 7 sessions, 16 lookups, no writes. Privacy and consent checks held. Two changes have no recorded retest | See `evidence/IMPROVEMENTS.md` |
-| Bolna voice calls, latency, automatic end | PENDING | | Run, listen to the end, fill `eval-set.csv` |
+| Bolna voice calls, latency, automatic end | PENDING | One failed trial call, see `evidence/IMPROVEMENTS.md`. No test case run yet | Run, listen to the end, fill `eval-set.csv` |
 | Dashboard | PASS (local) | `review/index.html`. Simulated, Chat and voice results are separate | Import real calls if wanted |
 | Public repository | PUBLISHED | https://github.com/alankratishinde-svg/boat-care | Opens signed out. `.gitignore` is an allow-list. Files and history are scanned before each push | |
 | Pitch deck | DRAFT | `deck/boat-care-pitch.pptx`, 10 slides | Fill every `[ADD ...]` and `NOT RUN` |
@@ -23,7 +23,7 @@ Cases 1 to 5 are on page 27 of the brief, 6 to 9 on page 28 and 10 to 13 on page
 ## Choices and known limits
 
 - The handoff is simulated, as the exam team specified. This replaces Transfer Call in case 11.
-- The call limit is 180 seconds. A slow happy path may be cut off. The cost estimate in the deck assumes 4 minutes, which is above this limit.
+- The first voice call failed: the agent cut in and ignored digits given one at a time. Settings and prompt were changed. The fix has not been retested.
 - After two failed verifications the agent stops and offers a ticket.
 - Consent is a prompt rule on Bolna. The local checker cannot block a hosted call.
 - The local yes/no check uses a word list. It does not understand language.
