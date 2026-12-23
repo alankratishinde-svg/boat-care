@@ -12,7 +12,7 @@ Deadline: 2:00 PM, Wednesday 23 December 2026. Last updated 11:30 AM. "Pending" 
 | Call link | Pending | Open it in a private window to check |
 | Pitch deck | Draft | Fill every `[ADD ...]` and `NOT RUN`. Upload and share with view access |
 | Eval set | Ready | `eval-set.csv`, 20 calls. Live results still to be filled |
-| Public GitHub repo | Ready | This repository |
+| Public GitHub repo | Ready | https://github.com/alankratishinde-svg/boat-care |
 | One pager folder | Ready, log unfilled | `one-pager/` has the prompt, tool JSON and test log. Run `npm test` after editing `eval-set.csv` to refresh the copy |
 | Claude history link | Pending | Create and check in a private window |
 

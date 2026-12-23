@@ -13,7 +13,7 @@
 | Bolna Chat | NOT RUN | | Run cases in `eval-set.csv` |
 | Bolna Web Call, latency, automatic end | NOT RUN | | Run, listen to the end, fill `eval-set.csv` |
 | Dashboard | PASS (local) | `review/index.html`. Simulated and live results are labelled | Import real calls if wanted |
-| Public repository | See SUBMISSION-CHECKLIST.md | `.gitignore` is an allow-list. Files and history are scanned before each push | |
+| Public repository | PUBLISHED | https://github.com/alankratishinde-svg/boat-care | Opens signed out. `.gitignore` is an allow-list. Files and history are scanned before each push | |
 | Pitch deck | DRAFT | `deck/boat-care-pitch.pptx`, 10 slides | Fill every `[ADD ...]` and `NOT RUN` |
 
 ## Where each case comes from
