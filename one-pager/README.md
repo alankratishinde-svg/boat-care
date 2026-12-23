@@ -20,7 +20,7 @@
 | Local rule tests on a mock API | 27 of 27 pass |
 | Real class API, lookups only | 21 of 21 match |
 | Bolna Chat, typed | 7 sessions, 16 lookups, no bookings or tickets |
-| Bolna voice calls | Six trial calls failed or were cut short and led to fixes. The latest fixes are not yet retested. Test cases pending. Results appear only in the test log |
+| Bolna voice calls | Seven trial calls failed or were cut short and led to fixes. The latest fixes are not yet retested. Test cases pending. Results appear only in the test log |
 
 **Improved through testing.** In Chat, the booking summary first left out the order number and fault. After a prompt change, both summaries in the final session had all five details. The [full story](../evidence/IMPROVEMENTS.md) also lists the changes not yet retested.
 

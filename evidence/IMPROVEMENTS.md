@@ -105,6 +105,23 @@ After this call the tester also asked for a proper welcome message. "Hello?" was
 
 1:03 PM, 8 seconds, and 1:06 PM, 32 seconds. The caller hung up both times. On the sixth call the welcome message played, and she switched to Hindi and back to English when asked, but confirmed each switch twice. The tester reported that the English voice had a strong foreign accent. The voice was changed from Amelia to Simran (Conversation), at the same 0.95 speed. This has not been retested.
 
+## Seventh voice call
+
+1:13 PM, 3 minutes 22 seconds. The caller hung up. The one order lookup returned "not found". Nothing was booked and no ticket was raised.
+
+| What went wrong | Cause | Change | Retested |
+|---|---|---|---|
+| "301" and "560" were lost, so she kept asking for the number | Single words spoken over her were dropped, because two words were needed to interrupt | Set back to one word. The prompt now has worked examples of joining digits | No |
+| She looked up the order before the pincode was complete | No strict digit count | The lookup is allowed only with exactly ten and six digits from the caller | No |
+| She cut in with "Go on" and "Sorry, please go ahead" | The pause was 900 ms, and the prompt told her to say those lines | Pause raised to 1400 ms. Both lines replaced with a short "Okay" | No |
+| She answered a Hindi sentence in English | Switching was limited to a request | Automatic switching is on, both ways, without asking | No |
+| She offered a ticket for a kitchen pan | She had no list of what boAt sells | Product range and general warranty terms added from boAt's website. Other products get a polite no | No |
+| The caller did not know which item was faulty | The prompt had no step for this | After verification, she reads out the products on that caller's orders | No |
+
+Automatic switching could bring back the third call's problem, where noise triggered Hindi. The prompt tells her to switch only on a clear sentence.
+
+The boAt facts come from the [warranty page](https://www.boat-lifestyle.com/pages/warranty) and [refund policy](https://www.boat-lifestyle.com/policies/refund-policy), read on 23 December 2026. For a real order, only the warranty tool decides.
+
 ## Still unproven
 
 The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini. The current prompt and model have not been run in Chat or by voice yet.
