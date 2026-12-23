@@ -146,10 +146,14 @@ What still went wrong:
 - Some words said over her were still marked "Not sent to agent".
 - She said "Okay" during a few short pauses.
 
-The tester found the pitch rose and fell too much. Bolna has no pitch control for this voice. The English voice was changed to the Simran (Customer) style, the buffer was raised to 250, and exclamation marks were removed from the prompt and greeting. This has not been retested.
+The tester found the pitch rose and fell too much. Bolna has no pitch control for this voice. The English voice was changed to the Simran (Customer) style, the buffer was raised to 250, and exclamation marks were removed from the prompt and greeting.
+
+## Ninth voice call: new voice settings
+
+1:37 PM, 49 seconds. The tester said the voice was steadier. Asked about a kitchen fan, Riya declined with a joke and asked which boAt product needed help. When told the headphones were a gift from the caller's father, her caring reply was cut short after "Oh no". The caller hung up when she asked for the mobile number and pincode, so no lookup or booking was tested.
 
 ## Still unproven
 
 The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini.
 
-No numbered test case has been run by voice yet. A booking by voice, the new voice settings and measured reply speed are also unproven.
+No numbered test case has been run by voice yet. A booking by voice and measured reply speed are also unproven.
