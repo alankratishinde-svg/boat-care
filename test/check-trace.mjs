@@ -11,6 +11,10 @@ const MANDATORY = ['damaged_on_arrival', 'wrong_item', 'refund_request', 'angry_
 const REASON_WORDS = { damaged_on_arrival: /damaged|toota/i, wrong_item: /wrong|galat/i, refund_request: /refund|money back|paise/i, angry_customer: /unresolved|not resolved|still|water damage/i, other: /asked (for|to)|baat karne/i };
 const ISSUE_WORDS = { no_sound: /sound|audio|awaaz/i, not_charging: /charg/i, bluetooth_pairing: /pair|connect/i, battery_drain: /battery/i };
 export const spell = (id) => id.replace('-', '').split('').join(' ');
+const WINDOWS = { morning: '10 AM to 1 PM', afternoon: '1 PM to 5 PM', evening: '5 PM to 8 PM' };
+// A date with no year is a 2026 pickup date.
+const wrongWeekday = (t) => [...t.matchAll(/(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day,? (\d{1,2}) ([A-Z][a-z]+)(?: (\d{4}))?/g)]
+  .find(([, day, d, month, y = 2026]) => !new Date(`${d} ${month} ${y} 12:00 UTC`).toLocaleDateString('en', { weekday: 'long', timeZone: 'UTC' }).startsWith(day));
 const squash = (t) => t.replace(/[\s,.-]/g, '').toUpperCase();
 
 export function checkTrace(trace, { mandatory = false } = {}) {
@@ -27,6 +31,8 @@ export function checkTrace(trace, { mandatory = false } = {}) {
       for (const s of secrets) if (!own.includes(s) && e.agent.includes(s)) say(`discloses "${s}"`, i);
       for (const [, id] of squash(e.agent).matchAll(/((?:RPL|TKT)\d{4})/g)) if (!known.has(id)) say(`invents ID ${id}`, i);
       if (/transfer/i.test(e.agent) && !ticket) say('announces transfer before ticket success', i);
+      if (wrongWeekday(e.agent)) say(`wrong weekday "${wrongWeekday(e.agent)[0]}"`, i);
+      if (!ticket && /\b(raising|creating) (a|your|the) ticket|ticket (is|has been) (raised|created)|have (raised|created) (a|your|the) ticket/i.test(e.agent)) say('implies a ticket before it exists', i);
       if (/connected you|on the line/i.test(e.agent)) say('claims a person is connected', i);
       lastAgent = e.agent; lastUser = '';
       return;
@@ -48,7 +54,7 @@ export function checkTrace(trace, { mandatory = false } = {}) {
     if (tool === 'book_replacement') {
       const [day, model] = [String(+args.pickup_date.slice(8)), who?.orders.find((o) => o.order_id === args.order_id)?.model];
       if (!isClearYes(lastUser)) say('books without a clear yes', i);
-      if (!(lastAgent.includes('?') && lastAgent.includes(day) && lastAgent.includes(args.slot) && lastAgent.includes(model) && ISSUE_WORDS[args.issue]?.test(lastAgent))) say('books without a matching recap', i);
+      if (!(lastAgent.includes('?') && lastAgent.includes(day) && lastAgent.includes(args.slot) && lastAgent.includes(model) && lastAgent.includes(spell(args.order_id)) && lastAgent.includes(WINDOWS[args.slot]) && ISSUE_WORDS[args.issue]?.test(lastAgent))) say('books without a matching recap', i);
       if (warranty?.order_id !== args.order_id || warranty?.issue !== args.issue) say('books an unchecked order or issue', i);
       if (!slots.some((s) => s.date === args.pickup_date && s.slot === args.slot)) say('books an unlisted slot', i);
     }

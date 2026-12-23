@@ -1,13 +1,13 @@
 {
   "name": "get_order_status",
-  "description": "Use this when the caller asks where their order is, or when you need the product, delivery date or warranty end date of one order. Call it only after verify_customer, with an order_id from that result.",
+  "description": "Use for delivery or order status only after verification, with an order from verify_customer.",
   "pre_call_message": "Let me check that order for you.",
   "parameters": {
     "type": "object",
     "properties": {
       "order_id": {
         "type": "string",
-        "description": "Order ID in the format BOAT-482301. If the caller says only the digits, send the digits."
+        "description": "Order ID from the verified customer’s own orders, e.g. BOAT-482301."
       }
     },
     "required": [

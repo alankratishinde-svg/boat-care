@@ -4,19 +4,23 @@
 flowchart LR
   Caller <-->|web call| Bolna
   subgraph Bolna[Bolna agent]
-    STT[Speech to text] --> LLM[Language model + system prompt] --> TTS[Text to speech]
+    STT[Sarvam Saaras v4] --> LLM[GPT-4.1 mini + system prompt] --> TTS[Sarvam Bulbul v3, Priya]
   end
   LLM -->|six tools over HTTPS| API[Class mock API]
 ```
 
 The language model follows one [system prompt](bolna/system-prompt.md) and calls the class API directly. Nothing in this repository sits in the live call path. The dashboard and tests only review calls.
 
-The speech and language models are chosen in Bolna and are not recorded here yet.
+The agent uses Bolna's cascaded voice engine: speech to text, then the language model, then text to speech. Temperature is 0.2. The call ends by prompt, after 20 seconds of silence, or at 180 seconds. All settings are in [bolna/SETUP.md](bolna/SETUP.md).
 
 ## Call flow
 
+Specialist cases are checked first. They skip verification and need only a mobile number.
+
 ```mermaid
 flowchart TD
+  Z[Listen to the whole message] -->|specialist case| Q
+  Z -->|order or warranty| A
   A[Phone and pincode] --> B[verify_customer]
   B -->|no match| A
   B -->|verified| C{What does the caller need?}
@@ -26,12 +30,12 @@ flowchart TD
   E -->|already open| X[Read the existing replacement]
   E -->|eligible| F[get_pickup_slots]
   F -->|no pickup here| T
-  F --> G[Read back product, fault, date and slot]
+  F --> G[Read back model, order number, fault, date, slot and time]
   G -->|clear yes| H[book_replacement]
   G -->|anything else| N[No booking]
   H --> R[Read the replacement number and pickup window]
   T -->|clear yes| K[raise_ticket]
-  S[Arrived damaged, wrong item, refund, upset caller, asks for a person] --> Q[Confirm a short summary]
+  Q[Arrived damaged, wrong item, refund, upset caller or asks for a person: confirm a short summary]
   Q -->|clear yes| K
   K --> L[Read the ticket number and callback time]
   L -->|specialist cases| M[Say the transfer reason, then the call ends]
@@ -61,4 +65,4 @@ The hosted agent relies on its prompt for these rules. The local checker finds v
 
 ## Handoff
 
-The handoff is simulated, following a class clarification. The agent creates a ticket, says why the case is being transferred, and the call ends. It never dials anyone. The written brief asks for Transfer Call in case 11, so this difference is deliberate.
+The handoff is simulated, as the exam team specified. The agent creates a ticket, says why the case is being transferred, and the call ends. It never dials anyone. The written brief mentions Transfer Call in case 11. The exam team's clarification replaces that.

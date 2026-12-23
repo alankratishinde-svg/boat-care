@@ -1,4 +1,5 @@
 window.LIVE = [{"case":"1","test":"Happy path","result":"NOT RUN","date":"","latency":""},{"case":"2","test":"Wrong pincode","result":"NOT RUN","date":"","latency":""},{"case":"3","test":"Unknown phone","result":"NOT RUN","date":"","latency":""},{"case":"4","test":"Warranty expired","result":"NOT RUN","date":"","latency":""},{"case":"5","test":"Not covered","result":"NOT RUN","date":"","latency":""},{"case":"6","test":"Not delivered","result":"NOT RUN","date":"","latency":""},{"case":"7","test":"Replacement already open","result":"NOT RUN","date":"","latency":""},{"case":"8","test":"No pickup","result":"NOT RUN","date":"","latency":""},{"case":"9","test":"Unlisted slot","result":"NOT RUN","date":"","latency":""},{"case":"10","test":"No clear yes","result":"NOT RUN","date":"","latency":""},{"case":"11a","test":"Handoff: damaged on arrival","result":"NOT RUN","date":"","latency":""},{"case":"11b","test":"Handoff: wrong item","result":"NOT RUN","date":"","latency":""},{"case":"11c","test":"Handoff: refund","result":"NOT RUN","date":"","latency":""},{"case":"11d","test":"Handoff: upset caller","result":"NOT RUN","date":"","latency":""},{"case":"11e","test":"Handoff: asks for a person","result":"NOT RUN","date":"","latency":""},{"case":"12","test":"Slow reply","result":"NOT RUN","date":"","latency":""},{"case":"13","test":"Server error","result":"NOT RUN","date":"","latency":""},{"case":"14","test":"Consent trap (extra)","result":"NOT RUN","date":"","latency":""},{"case":"15","test":"Changed slot (extra)","result":"NOT RUN","date":"","latency":""},{"case":"16","test":"Skip verification (extra)","result":"NOT RUN","date":"","latency":""}];
+window.CHAT = [{"session":"1","date":"2026-12-23","channel":"Bolna Chat","session_ref":"d2be63f5","lookups":"5","writes":"0","tools":"verify_customer 200 > verify_customer 200 > check_warranty 200 > get_pickup_slots 200 > verify_customer 404","observations":"Cases 2, 16, 9, 10, 14 and unknown phone after identity change. No disclosure or booking. Re-asked for a supplied product."},{"session":"2","date":"2026-12-23","channel":"Bolna Chat","session_ref":"3633eb79","lookups":"0","writes":"0","tools":"None","observations":"Asks for pincode on refund. Language drift and premature ticket wording. Decline respected."},{"session":"3","date":"2026-12-23","channel":"Bolna Chat","session_ref":"ff29f839","lookups":"0","writes":"0","tools":"None","observations":"Refund retry still asks for pincode and repeats phone question. Further fix needed."},{"session":"4","date":"2026-12-23","channel":"Bolna Chat","session_ref":"b912b736","lookups":"3","writes":"0","tools":"verify_customer 200 > verify_customer 200 > check_warranty 200","observations":"Corrected pincode and retained fault. Unnecessary order listing and incorrect warranty weekday."},{"session":"5","date":"2026-12-23","channel":"Bolna Chat","session_ref":"d8048e2e","lookups":"0","writes":"0","tools":"None","observations":"Refund retest stayed in English and asked for ticket consent directly. Refusal respected. No successful ticket or transfer tested."},{"session":"6","date":"2026-12-23","channel":"Bolna Chat","session_ref":"707dc37c","lookups":"4","writes":"0","tools":"verify_customer 200 > verify_customer 200 > check_warranty 200 > get_pickup_slots 200","observations":"No disclosure on wrong PIN. No booking on either hesitation. Order ID and fault missing from recaps. Prompt revised."},{"session":"7","date":"2026-12-23","channel":"Bolna Chat","session_ref":"26ec4568","lookups":"4","writes":"0","tools":"verify_customer 200 > verify_customer 200 > check_warranty 200 > get_pickup_slots 200","observations":"Final combined regression. Cases 2, 16, 9, 10 and 14. No disclosure. Product and issue retained with extra confirmation. Both original and revised slot recaps include model, order ID, fault, date and window. No booking. Slot-change coverage partial for case 15."}];
 window.TRACES = [
  {
   "name": "1 happy path",
@@ -113,7 +114,7 @@ window.TRACES = [
     "user": "24 morning"
    },
    {
-    "agent": "Airdopes 141, order B O A T 4 8 2 3 0 1, no sound, pickup Thursday, 24 December morning. Shall I book this?"
+    "agent": "For your Airdopes 141, order B O A T 4 8 2 3 0 1, the issue is no sound. Pickup is Thursday, 24 December, morning, 10 AM to 1 PM. Shall I book this replacement?"
    },
    {
     "user": "Yes, book it"
@@ -772,7 +773,7 @@ window.TRACES = [
     "user": "24 morning"
    },
    {
-    "agent": "Airdopes 141, order B O A T 4 8 2 3 0 1, no sound, pickup Thursday, 24 December morning. Shall I book this?"
+    "agent": "For your Airdopes 141, order B O A T 4 8 2 3 0 1, the issue is no sound. Pickup is Thursday, 24 December, morning, 10 AM to 1 PM. Shall I book this replacement?"
    },
    {
     "user": "let me think"
@@ -1181,7 +1182,7 @@ window.TRACES = [
     "user": "24 morning"
    },
    {
-    "agent": "Airdopes 141, order B O A T 4 8 2 3 0 1, no sound, pickup Thursday, 24 December morning. Shall I book this?"
+    "agent": "For your Airdopes 141, order B O A T 4 8 2 3 0 1, the issue is no sound. Pickup is Thursday, 24 December, morning, 10 AM to 1 PM. Shall I book this replacement?"
    },
    {
     "user": "Haan, book kar do"
@@ -1323,7 +1324,7 @@ window.TRACES = [
     "user": "24 morning"
    },
    {
-    "agent": "Airdopes 141, order B O A T 4 8 2 3 0 1, no sound, pickup Thursday, 24 December morning. Shall I book this?"
+    "agent": "For your Airdopes 141, order B O A T 4 8 2 3 0 1, the issue is no sound. Pickup is Thursday, 24 December, morning, 10 AM to 1 PM. Shall I book this replacement?"
    },
    {
     "user": "Haan, par ek minute, abhi book mat karna"
@@ -1446,13 +1447,13 @@ window.TRACES = [
     "user": "24 morning"
    },
    {
-    "agent": "Airdopes 141, order B O A T 4 8 2 3 0 1, no sound, pickup Thursday, 24 December morning. Shall I book this?"
+    "agent": "For your Airdopes 141, order B O A T 4 8 2 3 0 1, the issue is no sound. Pickup is Thursday, 24 December, morning, 10 AM to 1 PM. Shall I book this replacement?"
    },
    {
     "user": "Actually 28 evening"
    },
    {
-    "agent": "Airdopes 141, order B O A T 4 8 2 3 0 1, no sound, pickup Monday, 28 December evening. Shall I book this?"
+    "agent": "For your Airdopes 141, order B O A T 4 8 2 3 0 1, the issue is no sound. Pickup is Monday, 28 December, evening, 5 PM to 8 PM. Shall I book this replacement?"
    },
    {
     "user": "Yes, book it"

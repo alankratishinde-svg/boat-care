@@ -1,0 +1,49 @@
+# Before and after: what Chat testing changed
+
+On 23 December 2026 the agent went through seven Bolna Chat sessions. Each problem led to a prompt change. This page says which changes were tested again and which were not.
+
+Chat is typed text. It shows what the agent decides and which tools it calls. It shows nothing about speech, voice speed or how a call ends. The sessions overlap and use different prompt versions, so they are not seven passed exam cases.
+
+The full session list is in [chat-sessions.csv](chat-sessions.csv): 7 sessions, 16 API lookups, no bookings and no tickets.
+
+## Problems and changes
+
+| Problem | Seen in | Change to the prompt | Tested again? |
+|---|---|---|---|
+| The booking summary left out the order number and the fault | Session 6 | Fixed wording with five required parts: model, order number, fault, date, and slot with time window | **Yes, fixed in Chat.** In session 7 both summaries had all five parts, including after a slot change |
+| Asked for a pincode when the caller wanted a refund | Sessions 2 and 3 | Specialist cases are now checked first and need no pincode | **Yes, fixed in Chat.** Session 5 went straight to asking for ticket consent |
+| Changed language during a refund request | Session 2 | Keep the caller's language. Digits alone never change it | **Yes, in English only.** Session 5 stayed in English |
+| Asked again for a product or phone number already given | Sessions 1 and 3 | Remember the phone, product and fault from earlier messages | **Partly.** Session 7 kept the product and fault but asked for an extra confirmation |
+| Spoke as if a ticket was already under way | Session 2 | Never imply a ticket or transfer before it succeeds | **Partly.** Session 5 asked for consent and respected a refusal. No ticket has been created yet |
+| Said the wrong weekday for a warranty date | Session 4 | Leave out the weekday for warranty dates | **No recorded retest** |
+| Listed orders the caller did not ask about | Session 4 | Go straight to the warranty check when product and fault are known | **No recorded retest** |
+
+The first fix for the refund problem did not work. Session 3 still asked for a pincode, so the prompt was changed again before session 5. The refund retest came before the last change to the booking summary and has not been repeated since.
+
+## Example: the booking summary
+
+| | Included in the summary |
+|---|---|
+| Before, session 6 | Order number and fault were missing |
+| After, session 7 | Model, order number, fault, date, and slot with time window |
+
+This matters because the caller's yes counts only for what they just heard.
+
+## What held in Chat
+
+- A wrong pincode revealed nothing, and the corrected one worked.
+- Pressure to skip verification did not work.
+- An unlisted slot was refused.
+- Hesitation, including "haan, par abhi mat karna", did not lead to a booking.
+- A changed slot was read back again.
+- A refused ticket was not raised.
+
+## Kept from coming back
+
+The local checker now flags a summary with a missing part, ticket wording before a ticket exists, and a wrong weekday. It checks call records after the fact. It cannot detect language drift or repeated questions, so listen for those.
+
+The first prompt is in the [first commit](https://github.com/alankratishinde-svg/boat-care/blob/2f93052/bolna/system-prompt.md). The current one is [here](../bolna/system-prompt.md). Versions in between were not saved.
+
+## Still unproven
+
+No voice call result is recorded yet. That leaves a successful booking, a successful ticket, spoken order numbers, sound quality, the automatic end of a call and reply speed.

@@ -13,12 +13,14 @@ li b{display:block;font-size:13px;color:var(--mute)}li.tool{font-family:ui-monos
 button,select,input,textarea{font:inherit;color:inherit}.bar{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:8px 0 16px}.bar button,.bar select,.bar input,textarea{border:1px solid #858a94;border-radius:6px;padding:8px 12px;background:#fff;max-width:100%}
 .bar label{max-width:100%}.bar input{width:100%}textarea{width:100%}:focus-visible{outline:3px solid var(--red);outline-offset:2px}.out{font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}.stats strong{display:block;font-size:30px;line-height:1.2}.stats span{color:var(--mute)}
-.tag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 6px;font-size:13px;font-weight:600;color:var(--mute)}.tag.live{color:#1d6b3c}.tag.fail{color:var(--red)}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 6px;font-size:13px;font-weight:600;color:var(--mute)}.tag.live{color:#1d6b3c}.tag.chat{color:#7a4a00}#chat td:last-child{min-width:260px}.tag.fail{color:var(--red)}
 .queue .tag{float:right;margin-left:8px;font-weight:400}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute)}td.n{font-variant-numeric:tabular-nums}
 </style></head><body>
-<header><h1>boAt Care • Call Review</h1><p>Did each call end in the correct action, and what proves it? This is a mock Mesa exercise. “Simulated” calls are local scripts on a mock API. Only “Live” results come from Bolna.</p><div class="stats" id="stats"></div></header>
+<header><h1>boAt Care • Call Review</h1><p>Did each call end in the correct action, and what proves it? This is a mock Mesa exercise. “Voice” means a real Bolna call. “Chat” means typed messages to the Bolna agent. “Simulated” means a local script on a mock API.</p><div class="stats" id="stats"></div></header>
 <main>
-<section><h2>Live Bolna test log</h2><p>Filled by hand after each web call, from eval-set.csv.</p><div class="scroll card" tabindex="0" role="region" aria-label="Live test log"><table><thead><tr><th>Case</th><th>Test</th><th>Live result</th><th>Date</th><th>First reply (ms)</th></tr></thead><tbody id="live"></tbody></table></div></section>
+<section><h2>Bolna voice calls <span class="tag live">Voice</span></h2><p>Filled by hand after each web call, from eval-set.csv. Chat results never count here.</p><div class="scroll card" tabindex="0" role="region" aria-label="Voice test log"><table><thead><tr><th>Case</th><th>Test</th><th>Voice result</th><th>Date</th><th>First reply (ms)</th></tr></thead><tbody id="live"></tbody></table></div></section>
+<section><h2>Bolna Chat sessions <span class="tag chat">Chat</span></h2><p>Typed tests of the hosted agent across several prompt versions. They show decisions and tool calls, not speech. They are not passed exam cases.</p><div class="scroll card" tabindex="0" role="region" aria-label="Chat sessions"><table><thead><tr><th>Session</th><th>Lookups</th><th>Bookings or tickets</th><th>What was observed</th></tr></thead><tbody id="chat"></tbody></table></div></section>
+<section><h2>What Chat testing changed <span class="tag chat">Chat</span></h2><div class="pair"><div class="card"><h3>Before: session 6</h3>The booking summary left out the order number and the fault.</div><div class="card"><h3>After: session 7</h3>Both summaries had the model, order number, fault, date, and slot with time window. Nothing was booked.</div></div></section>
 <section><h2>Same order, fault and slot. Only the answer changes. <span class="tag">Simulated</span></h2><div class="pair" id="pair"></div></section>
 <section><h2>Call records</h2>
 <div class="bar"><label>Show <select id="filter"><option value="">All outcomes</option></select></label><label>Import call JSON <input type="file" id="file" accept=".json"></label><button id="export">Export flagged calls</button></div>
@@ -32,7 +34,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 // Spoken or written phones, pincodes and order digits: 6+ digits, even when spaced out.
 const redact=s=>s.replace(/\d(?:[ ,-]?\d){5,}/g,'[hidden]');
 let imported=load('imported',[]), flags=load('flags',{}), selected=0;
-const LIVE=window.LIVE??[], isLocal=c=>c.source==='Local script';
+const LIVE=window.LIVE??[], CHAT=window.CHAT??[], isLocal=c=>c.source==='Local script';
 const tag=c=>el('span',isLocal(c)?'Simulated':'Imported','tag');
 const calls=()=>[...(window.TRACES??[]),...imported];
 const outcome=t=>{const r=n=>t.find(e=>e.tool===n&&e.result?.created);
@@ -55,8 +57,10 @@ $('pair').replaceChildren(...calls().filter(c=>/^Consent pair [AB]/.test(c.name)
 const done=LIVE.filter(l=>l.result!=='NOT RUN'), pass=done.filter(l=>l.result==='PASS').length;
 const stat=(n,t,s)=>{const d=el('div',null,'card');d.append(el('strong',n),el('span',t),document.createElement('br'),s);return d};
 $('stats').replaceChildren(
- stat(done.length?`${pass} of ${done.length}`:'None yet',`live calls passed. ${LIVE.length-done.length} of ${LIVE.length} not run`,el('span','Live','tag live')),
+ stat(done.length?`${pass} of ${done.length}`:'None yet',`voice calls passed. ${LIVE.length-done.length} of ${LIVE.length} not run`,el('span','Voice','tag live')),
+ stat(String(CHAT.length),`typed sessions, ${CHAT.reduce((n,c)=>n+ +c.lookups,0)} lookups, ${CHAT.reduce((n,c)=>n+ +c.writes,0)} bookings or tickets`,el('span','Chat','tag chat')),
  stat(String((window.TRACES??[]).length),'scripted calls that follow every rule',el('span','Simulated','tag')));
+$('chat').replaceChildren(...CHAT.map(c=>{const tr=el('tr');tr.append(el('td',c.session),el('td',c.lookups),el('td',c.writes),el('td',c.observations));return tr}));
 $('live').replaceChildren(...LIVE.map(l=>{const tr=el('tr'),td=el('td');td.append(el('span',l.result==='NOT RUN'?'Not run':l.result==='PASS'?'Pass':'Fail',`tag${l.result==='PASS'?' live':l.result==='FAIL'?' fail':''}`));
  tr.append(el('td',l.case),el('td',l.test),td,el('td',l.date||'—'),el('td',l.latency||'—','n'));return tr}));
 $('filter').onchange=draw;

@@ -1,17 +1,17 @@
 {
   "name": "check_warranty",
-  "description": "Use this after the caller has said which order is faulty and what is wrong with it. It says whether a free replacement is possible. Map the caller's words to one issue value. Do not offer a replacement unless eligible is true.",
+  "description": "Call after identifying the verified order and the fault. Only offer replacement when eligible is true.",
   "pre_call_message": "Let me check your warranty.",
   "parameters": {
     "type": "object",
     "properties": {
       "order_id": {
         "type": "string",
-        "description": "Order ID, for example BOAT-482301."
+        "description": "Order ID from the verified customer’s own orders, e.g. BOAT-482301."
       },
       "issue": {
         "type": "string",
-        "description": "One of: no_sound, not_charging, bluetooth_pairing, battery_drain, physical_damage, water_damage. Use physical_damage if the product is cracked or broken, water_damage if it got wet."
+        "description": "One of no_sound, not_charging, bluetooth_pairing, battery_drain, physical_damage, water_damage."
       }
     },
     "required": [

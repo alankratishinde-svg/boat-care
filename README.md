@@ -8,12 +8,13 @@ Riya is an inbound voice agent for Bolna. It verifies the caller, checks the war
 
 | Evidence | Result |
 |---|---|
-| Local rule tests, scripted calls on a mock API | 25 of 25 pass |
+| Local rule tests, scripted calls on a mock API | 27 of 27 pass |
 | Real class API, lookup tools only | 21 of 21 match the mock |
 | Booking and ticket tools on the real API | Not run |
-| Live Bolna calls | See [eval-set.csv](eval-set.csv). `NOT RUN` means exactly that |
+| Bolna Chat, typed conversations | 7 sessions, 16 lookups, no bookings or tickets. [What we found and fixed](evidence/IMPROVEMENTS.md) |
+| Bolna voice calls | Pending. See [eval-set.csv](eval-set.csv). `NOT RUN` means exactly that |
 
-Local tests check the rules. They do not prove anything about speech, the language model or the hosted agent. Details: [READINESS.md](READINESS.md).
+These are four separate kinds of evidence. Local tests check the rules. Chat checks the hosted agent's decisions in text. Only voice calls can prove speech, speed and how a call ends. Details: [READINESS.md](READINESS.md).
 
 ## The rule that matters most
 
@@ -24,14 +25,16 @@ The agent books only after a clear yes to the exact product, fault, date and slo
 | "Haan, book kar do" | One booking |
 | "Haan, par ek minute, abhi book mat karna" | No booking |
 
+The hesitant reply also led to no booking in Bolna Chat. A successful booking has not been tested on the live agent yet.
+
 ## What is here
 
 | Path | Contents |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Call flow, tools and safeguards |
-| [bolna/](bolna/) | System prompt, opening line, six tool files and [setup steps](bolna/SETUP.md) |
+| [bolna/](bolna/) | Current system prompt, opening line, hangup prompt, six tool files and [configuration](bolna/SETUP.md) |
 | [eval-set.csv](eval-set.csv) | 20 test calls with pass rules, and the live log |
-| [evidence/](evidence/) | Saved output of the local tests and the API check |
+| [evidence/](evidence/) | Local test output, API check, Chat sessions and the [before-and-after story](evidence/IMPROVEMENTS.md) |
 | [review/](review/) | Call review dashboard |
 | [deck/](deck/) | Pitch deck and the script that builds it |
 | [one-pager/](one-pager/) | Submission folder: prompt, tool JSON and test log |

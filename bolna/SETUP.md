@@ -1,19 +1,32 @@
 # Bolna setup
 
-1. Create an inbound agent in Agent Studio.
-2. Paste `opening-line.txt` as the welcome message and `system-prompt.md` as the prompt.
-3. Tools tab, Write manually: paste each file from `tools/`. In Bolna only, replace `MESA_CLASS_KEY` with the class key from page 5 of the brief. Keep the single `Bearer ` prefix. Never save the filled version here.
-4. Do not add Transfer Call. The class handoff is simulated.
-5. Agent tab, turn on "Hangup using a prompt" and paste:
+The live agent already exists. These files match its tested configuration. Use this page to check it or to rebuild it, not to overwrite it.
 
-   > End the call only when the assistant has finished its final goodbye, or has finished stating the specific reason for transferring the case and thanked the caller. Do not end while a question is open, a tool is running or an ID is being read.
+| Setting | Value |
+|---|---|
+| Agent | boAt Care — Riya, ID ending `7151` |
+| Voice engine | Cascaded |
+| Speech to text | Sarvam Saaras v4 |
+| Language model | OpenAI GPT-4.1 mini, temperature 0.2, up to 250 output tokens |
+| Text to speech | Sarvam Bulbul v3, voice Priya |
+| Languages | English by default, Hindi by request or detection, Hinglish through the prompt |
+| Hangup | By prompt, using [hangup-prompt.txt](hangup-prompt.txt) |
+| Silence limit | 20 seconds |
+| Call limit | 180 seconds |
 
-6. Choose a multilingual speech-to-text and an Indian English/Hindi female voice. Use a low LLM temperature. Write the exact models on slide 6 of the deck.
-7. Run cases in Chat first, then Web Call. Check tool order in Call History.
-8. Listen to one handoff recording to the end. The last word must not be cut and the call must end itself.
+An older agent with the same name has an ID ending `e326`. Do not use it.
 
-## Test order
+## To rebuild
+
+1. Welcome message: `opening-line.txt`. Prompt: `system-prompt.md`.
+2. Tools tab, Write manually: paste each file from `tools/`. In Bolna only, replace `MESA_CLASS_KEY` with the class key. Keep the single `Bearer ` prefix. Never save the filled version here.
+3. Do not add Transfer Call. The handoff is simulated.
+4. Apply the settings above.
+
+## Test calls
 
 Run cases 2 to 10, 12, 13, 14 and 16 before 1 and 15. Cases 1 and 15 book the same order, so if bookings persist the second one returns "replacement already exists". Record the first successful case 1 as the demo.
 
-After each Web Call, fill the result columns in `eval-set.csv`. Latency is caller stops speaking to first agent audio, in milliseconds.
+After each web call, fill `eval-set.csv`: `web_call_result` (`PASS` or `FAIL`), date and latency. Latency is caller stops speaking to first agent audio, in milliseconds. Never copy a Chat result into these columns. Then run `npm test`.
+
+Listen to one handoff to the end. The last word must not be cut and the call must end by itself. Watch the 180-second limit: a slow happy path could be cut off before the replacement number is read.

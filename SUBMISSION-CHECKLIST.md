@@ -1,15 +1,15 @@
 # Submission checklist
 
-Deadline: 2:00 PM, Wednesday 23 December 2026. Last updated 11:30 AM. "Pending" means not done or not proven.
+Deadline: 2:00 PM, Wednesday 23 December 2026. Last updated after Chat testing, before voice results. "Pending" means not done or not proven.
 
 ## What the exam guidelines ask for
 
 | Item | Status | Still to do |
 |---|---|---|
 | Use case | Ready | boAt, warranty replacement |
-| Bolna agent ID | Pending | Copy from the agent page |
+| Bolna agent ID | Ready | Use the agent ending `7151`, not `e326` |
 | Bolna API key | Pending | Create with 30-day expiry. Paste only in the form |
-| Call link | Pending | Open it in a private window to check |
+| Call link | Pending | Use a public web call link. The editor and Share, Import links are not call links. Open it in a private window |
 | Pitch deck | Draft | Fill every `[ADD ...]` and `NOT RUN`. Upload and share with view access |
 | Eval set | Ready | `eval-set.csv`, 20 calls. Live results still to be filled |
 | Public GitHub repo | Ready | https://github.com/alankratishinde-svg/boat-care |
@@ -22,9 +22,9 @@ Submit the deck and eval set before asking for a testing visit. Testing visits r
 
 | Area | Points | Proven now | Not proven yet |
 |---|---|---|---|
-| Working agent: link opens, call completes | 25 | Nothing live | The whole area |
-| Right tool, right details, action only after a clear yes | 20 | Tool files match the brief. Rules pass in scripted calls. Lookups work on the real API | Tool choice by the live agent. Booking and ticket calls on the real API |
-| Conversation quality and edge cases | 15 | Prompt covers all 13 cases | How it sounds, interruptions, Hindi and Hinglish |
+| Working agent: link opens, call completes | 25 | The agent answers in Chat | Public link and a completed voice call |
+| Right tool, right details, action only after a clear yes | 20 | Tool files match the brief. Rules pass in scripted calls. The agent chose the right lookups in Chat and did not book on hesitation | A successful booking and a successful ticket |
+| Conversation quality and edge cases | 15 | Chat covered wrong pincode, unknown phone, unlisted slot, hesitation, a changed slot and a refused ticket. Seven problems led to prompt changes | How it sounds, interruptions, spoken Hindi and Hinglish, two changes with no recorded retest |
 | Latency and reliability | 10 | The API's slow record took about 4.6 s. The error record returns 500 | Live reply times and recovery |
 | Pitch: problem, why voice, business case | 20 | Draft with sources and marked estimates | Opening each source. Call link and recording |
 | Proof, risks and pilot plan | 10 | Risks and pilot are written | Ten or more live results, median and worst latency |
@@ -37,6 +37,6 @@ Submit the deck and eval set before asking for a testing visit. Testing visits r
 
 Cases 1 and 15 book the same order. If bookings persist, the second returns "replacement already exists".
 
-## Open question
+## Settled
 
-The brief asks for Transfer Call in case 11. This build simulates the handoff after a class clarification. Confirm this with the exam team.
+The exam team specified a simulated escalation for case 11. The agent gives the transfer reason, thanks the caller and ends the call. No one is dialled.

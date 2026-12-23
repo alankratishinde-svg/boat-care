@@ -1,5 +1,6 @@
-Scripted calls on a mock API. Not Bolna calls. Run 23 December 2026, 11:26 IST
+Scripted calls on a mock API. Not Bolna calls. Run 23 December 2026, 11:55 IST
 
+✔ Chat evidence is read-only sessions with short references
 ✔ live log: every result is PASS, FAIL or NOT RUN, and results carry a date
 ✔ 1 happy path
 ✔ 2 wrong pincode, then corrected
@@ -20,11 +21,12 @@ Scripted calls on a mock API. Not Bolna calls. Run 23 December 2026, 11:26 IST
 ✔ 13 server error: one retry, then offer
 ✔ matched consent pair: A books once, B never, C books the new slot
 ✔ checker catches known-bad traces
+✔ defects found in Chat are caught
 ✔ second identity resets eligibility
 ✔ double booking gives one replacement
 ✔ ticket failure: no ID, callback or transfer claimed
 ✔ all six issues map to the right coverage
 ✔ tool files: placeholders match parameters, key is not committed
-ℹ tests 25
-ℹ pass 25
+ℹ tests 27
+ℹ pass 27
 ℹ fail 0

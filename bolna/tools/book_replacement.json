@@ -1,25 +1,25 @@
 {
   "name": "book_replacement",
-  "description": "Use this only after the caller has picked one pickup date and slot from get_pickup_slots and said a clear yes to the replacement. Read the replacement number back slowly.",
-  "pre_call_message": "Perfect. I am booking your replacement now.",
+  "description": "Call once only after the caller explicitly confirms the full recap including the offered pickup date and slot. Do not book on hesitation or a correction. Read the returned ID slowly.",
+  "pre_call_message": "I am booking your replacement now.",
   "parameters": {
     "type": "object",
     "properties": {
       "order_id": {
         "type": "string",
-        "description": "Order ID, for example BOAT-482301."
+        "description": "Order ID from the verified customer’s own orders, e.g. BOAT-482301."
       },
       "issue": {
         "type": "string",
-        "description": "Same issue value you sent to check_warranty."
+        "description": "Exactly the issue sent to check_warranty."
       },
       "pickup_date": {
         "type": "string",
-        "description": "Date the caller chose, in YYYY-MM-DD format, for example 2026-12-24."
+        "description": "Confirmed available date in YYYY-MM-DD format."
       },
       "slot": {
         "type": "string",
-        "description": "Slot the caller chose: morning, afternoon or evening."
+        "description": "Confirmed available morning, afternoon or evening."
       }
     },
     "required": [

@@ -9,8 +9,19 @@
 | [system-prompt.md](system-prompt.md) | The agent prompt |
 | [opening-line.txt](opening-line.txt) | The first line the caller hears |
 | [tools/](tools/) | Six tool definitions. The class key is replaced by `MESA_CLASS_KEY` |
-| [test-log.csv](test-log.csv) | 20 test calls. `NOT RUN` rows have not been tested live |
+| [test-log.csv](test-log.csv) | 20 test calls. `NOT RUN` rows have not been tested by voice |
 
-**Tested so far.** Local rule tests: 25 of 25 pass on a mock API. Real class API lookups: 21 of 21 match. These are not live calls. Live Bolna results appear only in the test log.
+**Built with.** Bolna, Sarvam Saaras v4 (speech to text), OpenAI GPT-4.1 mini, Sarvam Bulbul v3 with the Priya voice, and six API tools. English, Hindi and Hinglish.
+
+**Tested so far.**
+
+| Evidence | Result |
+|---|---|
+| Local rule tests on a mock API | 27 of 27 pass |
+| Real class API, lookups only | 21 of 21 match |
+| Bolna Chat, typed | 7 sessions, 16 lookups, no bookings or tickets |
+| Bolna voice calls | Pending. Results appear only in the test log |
+
+**Improved through testing.** In Chat, the booking summary first left out the order number and fault. After a prompt change, both summaries in the final session had all five details. The [full story](../evidence/IMPROVEMENTS.md) also lists the changes not yet retested.
 
 Mock Mesa School exercise. Not affiliated with or endorsed by boAt.

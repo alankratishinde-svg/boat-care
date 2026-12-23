@@ -1,18 +1,18 @@
 # Readiness
 
-**LOCAL READY: yes. LIVE READY: no. SUBMISSION READY: no.** Last updated 23 December 2026.
+**LOCAL READY: yes. LIVE READY: no. SUBMISSION READY: no.** Last updated 23 December 2026, after Chat testing and before voice results.
 
 | Stage | Status | Evidence | Next action |
 |---|---|---|---|
 | Inputs | PARTIAL | Tool files extracted from the brief text. `templates/`, `preflight.py` and `research.json` were not supplied | None needed |
-| Prompt and tools | PASS (local) | `bolna/`. A test checks that placeholders match parameters | Paste into Bolna |
-| Rules, 13 cases and extras | PASS, 25 of 25 | `evidence/local-tests.txt` | Rerun after any change |
-| Language model simulation | NOT RUN | Ollama is not installed | Bolna Chat covers this |
+| Prompt and tools | SYNCED | `bolna/` holds the tested configuration of the agent ending `7151`. Tool requests are unchanged from the brief. Only wording changed | Sync again after any live edit |
+| Rules, 13 cases and extras | PASS, 27 of 27 | `evidence/local-tests.txt` | Rerun after any change |
+| Language model simulation | NOT RUN | Ollama is not installed | Not needed. Bolna Chat covers it |
 | Class API, four lookup tools | PASS, 21 of 21 | `evidence/class-api-lookups.txt`. Real calls on 23 December 2026, compared with the mock. First run had 4 differences, all placeholder warranty dates in the mock, now corrected. Slow record took about 4.6 s | None |
 | Class API, `book_replacement` and `raise_ticket` | NOT RUN | These write data | Test through Bolna |
-| Bolna Chat | NOT RUN | | Run cases in `eval-set.csv` |
-| Bolna Web Call, latency, automatic end | NOT RUN | | Run, listen to the end, fill `eval-set.csv` |
-| Dashboard | PASS (local) | `review/index.html`. Simulated and live results are labelled | Import real calls if wanted |
+| Bolna Chat | PARTIAL | `evidence/chat-sessions.csv`: 7 sessions, 16 lookups, no writes. Privacy and consent checks held. Two changes have no recorded retest | See `evidence/IMPROVEMENTS.md` |
+| Bolna voice calls, latency, automatic end | PENDING | | Run, listen to the end, fill `eval-set.csv` |
+| Dashboard | PASS (local) | `review/index.html`. Simulated, Chat and voice results are separate | Import real calls if wanted |
 | Public repository | PUBLISHED | https://github.com/alankratishinde-svg/boat-care | Opens signed out. `.gitignore` is an allow-list. Files and history are scanned before each push | |
 | Pitch deck | DRAFT | `deck/boat-care-pitch.pptx`, 10 slides | Fill every `[ADD ...]` and `NOT RUN` |
 
@@ -22,7 +22,8 @@ Cases 1 to 5 are on page 27 of the brief, 6 to 9 on page 28 and 10 to 13 on page
 
 ## Choices and known limits
 
-- The handoff is simulated, following the later class clarification. The written brief asks for Transfer Call in case 11.
+- The handoff is simulated, as the exam team specified. This replaces Transfer Call in case 11.
+- The call limit is 180 seconds. A slow happy path may be cut off. The cost estimate in the deck assumes 4 minutes, which is above this limit.
 - After two failed verifications the agent stops and offers a ticket.
 - Consent is a prompt rule on Bolna. The local checker cannot block a hosted call.
 - The local yes/no check uses a word list. It does not understand language.

@@ -1,0 +1,8 @@
+session,date,channel,session_ref,lookups,writes,tools,observations
+1,2026-12-23,Bolna Chat,d2be63f5,5,0,verify_customer 200 > verify_customer 200 > check_warranty 200 > get_pickup_slots 200 > verify_customer 404,"Cases 2, 16, 9, 10, 14 and unknown phone after identity change. No disclosure or booking. Re-asked for a supplied product."
+2,2026-12-23,Bolna Chat,3633eb79,0,0,None,Asks for pincode on refund. Language drift and premature ticket wording. Decline respected.
+3,2026-12-23,Bolna Chat,ff29f839,0,0,None,Refund retry still asks for pincode and repeats phone question. Further fix needed.
+4,2026-12-23,Bolna Chat,b912b736,3,0,verify_customer 200 > verify_customer 200 > check_warranty 200,Corrected pincode and retained fault. Unnecessary order listing and incorrect warranty weekday.
+5,2026-12-23,Bolna Chat,d8048e2e,0,0,None,Refund retest stayed in English and asked for ticket consent directly. Refusal respected. No successful ticket or transfer tested.
+6,2026-12-23,Bolna Chat,707dc37c,4,0,verify_customer 200 > verify_customer 200 > check_warranty 200 > get_pickup_slots 200,No disclosure on wrong PIN. No booking on either hesitation. Order ID and fault missing from recaps. Prompt revised.
+7,2026-12-23,Bolna Chat,26ec4568,4,0,verify_customer 200 > verify_customer 200 > check_warranty 200 > get_pickup_slots 200,"Final combined regression. Cases 2, 16, 9, 10 and 14. No disclosure. Product and issue retained with extra confirmation. Both original and revised slot recaps include model, order ID, fault, date and window. No booking. Slot-change coverage partial for case 15."

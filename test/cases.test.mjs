@@ -21,7 +21,8 @@ const verify = (phone, pincode) => ['verify_customer', { phone, pincode }];
 const warranty = (order_id, issue) => ['check_warranty', { order_id, issue }];
 const slots = (pincode) => ['get_pickup_slots', { pincode }];
 const book = (pickup_date, slot, order_id = 'BOAT-482301', issue = 'no_sound') => ['book_replacement', { order_id, issue, pickup_date, slot }];
-const recap = (date, slot) => `A: Airdopes 141, order ${spell('BOAT-482301')}, no sound, pickup ${date} ${slot}. Shall I book this?`;
+const WINDOW = { morning: '10 AM to 1 PM', evening: '5 PM to 8 PM' };
+const recap = (date, slot) => `A: For your Airdopes 141, order ${spell('BOAT-482301')}, the issue is no sound. Pickup is ${date}, ${slot}, ${WINDOW[slot]}. Shall I book this replacement?`;
 const toSlots = [verify('9200000301', '560102'), 'A: Thank you, Aditi. Which product?', 'U: Airdopes, no sound', warranty('BOAT-482301', 'no_sound'), 'A: It is covered. Want a free replacement?', 'U: yes', slots('560102'), 'A: Which slot suits you?'];
 const END = [{ event: 'speech_complete' }, { event: 'call_end' }];
 let current; const saved = [];
@@ -29,15 +30,23 @@ const test = (name, fn) => nodeTest(name, () => { current = name; fn(); });
 const clean = (t, o) => { assert.deepEqual(checkTrace(t, o), []); saved.push({ name: current, source: 'Local script', trace: t }); };
 // The review page reads this file; a .js file loads without a server.
 // Live results come only from the hand-filled log. RFC 4180 fields, no line breaks inside a field.
-const [head, ...rows] = readFileSync('eval-set.csv', 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/)
-  .map((line) => [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => m[1]?.replaceAll('""', '"') ?? m[2]));
-const col = (r, name) => r[head.indexOf(name)];
-const live = rows.map((r) => ({ case: col(r, 'case'), test: col(r, 'test'), result: col(r, 'web_call_result').trim().toUpperCase(), date: col(r, 'date'), latency: col(r, 'latency_ms') }));
+const readCsv = (path) => {
+  const [head, ...rows] = readFileSync(path, 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/)
+    .map((line) => [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => m[1]?.replaceAll('""', '"') ?? m[2]));
+  return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+};
+const live = readCsv('eval-set.csv').map((r) => ({ case: r.case, test: r.test, result: r.web_call_result.trim().toUpperCase(), date: r.date, latency: r.latency_ms }));
+const chat = readCsv('evidence/chat-sessions.csv');
+test('Chat evidence is read-only sessions with short references', () => {
+  assert.equal(chat.length, 7);
+  assert.equal(chat.reduce((n, c) => n + Number(c.lookups), 0), 16);
+  for (const c of chat) { assert.equal(c.writes, '0'); assert.match(c.session_ref, /^[0-9a-f]{8}$/); assert.equal(c.channel, 'Bolna Chat'); }
+});
 test('live log: every result is PASS, FAIL or NOT RUN, and results carry a date', () => {
   assert.equal(live.length, 20);
   for (const l of live) { assert.match(l.result, /^(PASS|FAIL|NOT RUN)$/, `case ${l.case}`); assert.ok(l.result === 'NOT RUN' || l.date, `case ${l.case} needs a date`); }
 });
-after(() => writeFileSync('review/traces.js', `window.LIVE = ${JSON.stringify(live)};\nwindow.TRACES = ${JSON.stringify(saved, null, 1).replace(/\b(9200000\d{3}|\d{6})\b/g, '[hidden]')};\n`));
+after(() => writeFileSync('review/traces.js', `window.LIVE = ${JSON.stringify(live)};\nwindow.CHAT = ${JSON.stringify(chat)};\nwindow.TRACES = ${JSON.stringify(saved, null, 1).replace(/\b(9200000\d{3}|\d{6})\b/g, '[hidden]')};\n`));
 const V = 'verify_customer', W = 'check_warranty', S = 'get_pickup_slots', B = 'book_replacement', T = 'raise_ticket', G = 'get_order_status';
 
 test('1 happy path', () => {
@@ -129,6 +138,18 @@ test('checker catches known-bad traces', () => {
   caught([verify('9200000301', '560102'), slots('560102')], /before eligible/);
   caught([[T, { phone: '9200000301', reason: 'other', summary: 'x' }]], /without a confirmed summary/);
   caught(['A: Human requested. Raise a ticket?', 'U: Yes', [T, { phone: '9200000301', reason: 'other', summary: 'x' }], (r) => `A: ${spell(r.ticket_id)}, ${r.callback}. Transferring you.`], /no specific transfer reason.*does not end/, { mandatory: true });
+});
+// Defects seen in Bolna Chat on 23 December 2026. See evidence/IMPROVEMENTS.md.
+test('defects found in Chat are caught', () => {
+  const caught = (steps, re) => assert.match(checkTrace(run(steps)).join(), re);
+  const good = recap('Thursday, 24 December', 'morning');
+  for (const missing of [`, order ${spell('BOAT-482301')}`, ', the issue is no sound', ', 10 AM to 1 PM']) {
+    assert.ok(good.includes(missing));
+    caught([...toSlots, 'U: 24 morning', good.replace(missing, ''), 'U: Yes', book('2026-12-24', 'morning')], /without a matching recap/);
+  }
+  caught(['A: I am raising a ticket for your refund. Is that correct?'], /before it exists/);
+  caught(['A: Your warranty runs till Friday, 9 June 2027.'], /wrong weekday/);
+  assert.deepEqual(checkTrace(run(['A: Your warranty runs till Wednesday, 9 June 2027. Pickup is Saturday, 26 December.'])), []);
 });
 test('second identity resets eligibility', () => {
   const t = run([...toSlots, verify('9200000302', '400053'), slots('400053')]);
