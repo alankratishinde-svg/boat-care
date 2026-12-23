@@ -8,15 +8,15 @@ The live agent already exists. These files match its live settings. The latest v
 | Voice engine | Cascaded |
 | Speech to text | Sarvam Saaras v4 |
 | Language model | OpenAI GPT-5.4 mini, reasoning effort low, verbosity low, up to 500 output tokens. Temperature is fixed at 1 for this model |
-| Text to speech | Sarvam Bulbul v4 Flash. English: Simran (Conversation). Hindi: Simran (Customer) [code-mixed] |
+| Text to speech | Sarvam Bulbul v4 Flash. English: Simran (Customer). Hindi: Simran (Customer) [code-mixed] |
 | Languages | Starts in English. Switches when the caller asks, or when another language is detected ("requested or auto detected") |
 | Hangup | By prompt, using [hangup-prompt.txt](hangup-prompt.txt) |
 | Silence limit | 20 seconds |
 | Call limit | 300 seconds |
 | Linear delay | 1400 ms, so callers can pause while thinking or reading out a number |
-| Welcome message | "Hi, welcome to Boat Care! I'm Riya, your voice assistant. How can I help you today?" with no delay. The prompt tells Riya not to greet again. "Ignore user speech before welcome message" is off, so an early hello is heard |
+| Welcome message | "Hi, welcome to Boat Care. I'm Riya, your voice assistant. How can I help you today?" with no delay. The prompt tells Riya not to greet again. "Ignore user speech before welcome message" is off, so an early hello is heard |
 | Voice speed | 0.95 in both languages |
-| Voice buffer | English 200, Hindi 220 |
+| Voice buffer | English 250, Hindi 220 |
 | Transcription keywords and context | Both empty. With product names listed, noise was written down as those names |
 | Noise cancellation | On, 85% |
 | Ambient noise | None |

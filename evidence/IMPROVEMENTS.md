@@ -129,8 +129,27 @@ After this call the prompt was also trained on two more things. None of it has b
 
 These facts come from boAt's store listing, [warranty terms](https://www.boat-lifestyle.com/pages/contact-us) and [support page](https://www.boat-lifestyle.com/pages/support), read on 23 December 2026.
 
+## Eighth voice call: first full success
+
+1:26 PM, 3 minutes 1 second. Riya ended the call. This was a free-form trial, not one of the numbered test cases.
+
+What worked:
+
+- Asked to fix a kitchen pan, she said: "Boat makes great sound, not great omelettes, so a pan is beyond me."
+- She verified the caller and read out the two products on the account when asked for a replacement.
+- The caller asked for a refund. She summed it up, waited for a yes, raised one ticket, read the ticket ID one character at a time and gave the callback time.
+- She gave the reason for the transfer and ended the call herself.
+
+What still went wrong:
+
+- "92, 5 times 0, 301" was written down as "925 times 0301", so she asked for the number once more.
+- Some words said over her were still marked "Not sent to agent".
+- She said "Okay" during a few short pauses.
+
+The tester found the pitch rose and fell too much. Bolna has no pitch control for this voice. The English voice was changed to the Simran (Customer) style, the buffer was raised to 250, and exclamation marks were removed from the prompt and greeting. This has not been retested.
+
 ## Still unproven
 
-The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini. The current prompt and model have not been run in Chat or by voice yet.
+The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini.
 
-No test case has been run by voice yet. That leaves a successful booking, a successful ticket, spoken order numbers, sound quality, the automatic end of a call and reply speed.
+No numbered test case has been run by voice yet. A booking by voice, the new voice settings and measured reply speed are also unproven.
