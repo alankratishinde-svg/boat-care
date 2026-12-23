@@ -8,7 +8,7 @@ The live agent already exists. These files match its tested configuration. Use t
 | Voice engine | Cascaded |
 | Speech to text | Sarvam Saaras v4 |
 | Language model | OpenAI GPT-4.1 mini, temperature 0.2, up to 250 output tokens |
-| Text to speech | Sarvam Bulbul v3, voice Priya |
+| Text to speech | Sarvam Bulbul v4 Flash. English: Simran (Customer). Hindi: Simran (Customer) [code-mixed] |
 | Languages | English by default, Hindi by request or detection, Hinglish through the prompt |
 | Hangup | By prompt, using [hangup-prompt.txt](hangup-prompt.txt) |
 | Silence limit | 20 seconds |

@@ -4,7 +4,7 @@
 flowchart LR
   Caller <-->|web call| Bolna
   subgraph Bolna[Bolna agent]
-    STT[Sarvam Saaras v4] --> LLM[GPT-4.1 mini + system prompt] --> TTS[Sarvam Bulbul v3, Priya]
+    STT[Sarvam Saaras v4] --> LLM[GPT-4.1 mini + system prompt] --> TTS[Sarvam Bulbul v4 Flash, Simran]
   end
   LLM -->|six tools over HTTPS| API[Class mock API]
 ```

@@ -55,6 +55,7 @@ At 12:13 PM on 23 December 2026 the agent made one real phone call. It failed. I
 | It kept asking for the whole number again | The prompt did not say how to handle a number given in pieces | It now joins the pieces and says only "Go on" | No |
 | It did not answer "Where are you calling from?" at first | No rule for this | It now answers that first | No |
 | The call was cut off at 3 minutes | The call limit was 180 seconds | Raised to 300 seconds | No |
+| The tester did not like the voice | Bulbul v3, Priya | Bulbul v4 Flash, Simran, in English and Hindi | No |
 
 Lowering the limit to one word has a cost: background noise can now interrupt the agent more easily.
 

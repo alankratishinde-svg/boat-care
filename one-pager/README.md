@@ -11,7 +11,7 @@
 | [tools/](tools/) | Six tool definitions. The class key is replaced by `MESA_CLASS_KEY` |
 | [test-log.csv](test-log.csv) | 20 test calls. `NOT RUN` rows have not been tested by voice |
 
-**Built with.** Bolna, Sarvam Saaras v4 (speech to text), OpenAI GPT-4.1 mini, Sarvam Bulbul v3 with the Priya voice, and six API tools. English, Hindi and Hinglish.
+**Built with.** Bolna, Sarvam Saaras v4 (speech to text), OpenAI GPT-4.1 mini, Sarvam Bulbul v4 Flash with the Simran voice, and six API tools. English, Hindi and Hinglish.
 
 **Tested so far.**
 
