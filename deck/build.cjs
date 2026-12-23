@@ -1,7 +1,7 @@
 // Needs pptxgenjs. Usage: node build.cjs <apply_theme.js> <out.pptx>
 const P = require('pptxgenjs'); const { applyTheme } = require(process.argv[2]); const out = process.argv[3];
 const path = require('path');
-const THEME = { name: 'boAt Care', headFontFace: 'Impact', bodyFontFace: 'Arial', colors: { dk1: '0B0B0D', lt1: 'FFFFFF', dk2: '1D1D22', lt2: 'B9BBC2', accent1: 'E3101E', accent2: 'FF3B47', accent3: '8A8F99', accent4: '2F7D4F', accent5: 'B36B00', accent6: '3A3A42', hlink: 'FF3B47', folHlink: 'B9BBC2' } };
+const THEME = { name: 'boAt Care', headFontFace: 'Impact', bodyFontFace: 'Arial', colors: { dk1: '141417', lt1: 'F3F3F4', dk2: '25252B', lt2: 'B9BBC2', accent1: '8C2A31', accent2: 'E58A8E', accent3: '8A8F99', accent4: '2F7D4F', accent5: 'B36B00', accent6: '3A3A42', hlink: 'E58A8E', folHlink: 'B9BBC2' } };
 // Inputs for slide 8. Change here and rebuild.
 const base = { N: 20000, H: 67, A: 26, e: 0.25, E: 67, F: 50000 }, low = { ...base, H: 40, E: 40, e: 0.5 }, SETUP = 400000;
 const save = (x) => x.N * (x.H - x.A - x.e * x.E) - x.F;
