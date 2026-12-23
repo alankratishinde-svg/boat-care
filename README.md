@@ -36,7 +36,8 @@ The hesitant reply also led to no booking in Bolna Chat. A successful booking ha
 | [eval-set.csv](eval-set.csv) | 20 test calls with pass rules, and the live log |
 | [evidence/](evidence/) | Local test output, API check, Chat sessions and the [before-and-after story](evidence/IMPROVEMENTS.md) |
 | [review/](review/) | Call review dashboard |
-| [deck/](deck/) | Pitch deck and the script that builds it |
+| [Pitch deck (Google Slides)](https://docs.google.com/presentation/d/1YBYIOykwunYn1XZN_Jz9hvDrCEf3El-bc35TRjQs5Jw/edit) | The 10-slide pitch, ready to view |
+| [deck/](deck/) | PowerPoint copy of the deck and the script that builds it |
 | [one-pager/](one-pager/) | Submission folder: prompt, tool JSON and test log |
 | [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md) | Progress against the exam guidelines and rubric |
 

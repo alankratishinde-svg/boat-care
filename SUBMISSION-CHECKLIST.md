@@ -10,7 +10,7 @@ Deadline: 2:00 PM, Wednesday 23 December 2026. Last updated after Chat testing, 
 | Bolna agent ID | Ready | Use the agent ending `7151`, not `e326` |
 | Bolna API key | Pending | Create with 30-day expiry. Paste only in the form |
 | Call link | Pending | Use a public web call link. The editor and Share, Import links are not call links. Open it in a private window |
-| Pitch deck | Draft | Fill every `[ADD ...]` and `NOT RUN`. Upload and share with view access |
+| Pitch deck | Draft | Add the web call and recording links on slide 4 of the [Google Slides deck](https://docs.google.com/presentation/d/1YBYIOykwunYn1XZN_Jz9hvDrCEf3El-bc35TRjQs5Jw/edit). Share with view access |
 | Eval set | Ready | `eval-set.csv`, 20 calls. Live results still to be filled |
 | Public GitHub repo | Ready | https://github.com/alankratishinde-svg/boat-care |
 | One pager folder | Ready, log unfilled | `one-pager/` has the prompt, tool JSON and test log. Run `npm test` after editing `eval-set.csv` to refresh the copy |

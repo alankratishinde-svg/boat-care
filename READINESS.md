@@ -14,7 +14,7 @@
 | Bolna voice calls, latency, automatic end | PENDING | One failed trial call, see `evidence/IMPROVEMENTS.md`. No test case run yet | Run, listen to the end, fill `eval-set.csv` |
 | Dashboard | PASS (local) | `review/index.html`. Simulated, Chat and voice results are separate | Import real calls if wanted |
 | Public repository | PUBLISHED | https://github.com/alankratishinde-svg/boat-care | Opens signed out. `.gitignore` is an allow-list. Files and history are scanned before each push | |
-| Pitch deck | DRAFT | `deck/boat-care-pitch.pptx`, 10 slides | Fill every `[ADD ...]` and `NOT RUN` |
+| Pitch deck | DRAFT | [Google Slides](https://docs.google.com/presentation/d/1YBYIOykwunYn1XZN_Jz9hvDrCEf3El-bc35TRjQs5Jw/edit) and `deck/boat-care-pitch.pptx`, 10 slides | Add the web call and recording links on slide 4. Share with view access |
 
 ## Where each case comes from
 
