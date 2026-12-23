@@ -152,6 +152,8 @@ The tester found the pitch rose and fell too much. Bolna has no pitch control fo
 
 1:37 PM, 49 seconds. The tester said the voice was steadier. Asked about a kitchen fan, Riya declined with a joke and asked which boAt product needed help. When told the headphones were a gift from the caller's father, her caring reply was cut short after "Oh no". The caller hung up when she asked for the mobile number and pincode, so no lookup or booking was tested.
 
+After this call the tester reported that Riya spelled out the word "digit" when asking for the number and pincode. The prompt now tells her never to say that word and to ask only for the mobile number and pincode. This has not been retested by voice.
+
 ## Still unproven
 
 The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini.
