@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>boAt Care • Call Review</title>
+<style>
+:root{--ink:#24262b;--mute:#5d626c;--line:#dedfe3;--red:#c4161c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#fff}
+header,main{max-width:1200px;margin:auto;padding:24px 16px}header{padding-bottom:0}h1{font-size:28px;margin:0}h2{font-size:20px;margin:32px 0 8px}h3{font-size:16px;margin:0 0 8px}
+p{margin:4px 0 16px;color:var(--mute);max-width:70ch}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cols{display:grid;grid-template-columns:320px 1fr;gap:24px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}ol{list-style:none;margin:0;padding:0}li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+li b{display:block;font-size:13px;color:var(--mute)}li.tool{font-family:ui-monospace,monospace;font-size:14px}li.act{color:var(--red);font-weight:600}
+.queue button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 8px}.queue button[aria-current=true]{background:#f6f1f1;font-weight:600}
+button,select,input,textarea{font:inherit;color:inherit}.bar{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:8px 0 16px}.bar button,.bar select,.bar input,textarea{border:1px solid #858a94;border-radius:6px;padding:8px 12px;background:#fff;max-width:100%}
+.bar label{max-width:100%}.bar input{width:100%}textarea{width:100%}:focus-visible{outline:3px solid var(--red);outline-offset:2px}.out{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}.stats strong{display:block;font-size:30px;line-height:1.2}.stats span{color:var(--mute)}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:0 6px;font-size:13px;font-weight:600;color:var(--mute)}.tag.live{color:#1d6b3c}.tag.fail{color:var(--red)}
+.queue .tag{float:right;margin-left:8px;font-weight:400}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute)}td.n{font-variant-numeric:tabular-nums}
+</style></head><body>
+<header><h1>boAt Care • Call Review</h1><p>Did each call end in the correct action, and what proves it? This is a mock Mesa exercise. “Simulated” calls are local scripts on a mock API. Only “Live” results come from Bolna.</p><div class="stats" id="stats"></div></header>
+<main>
+<section><h2>Live Bolna test log</h2><p>Filled by hand after each web call, from eval-set.csv.</p><div class="scroll card" tabindex="0" role="region" aria-label="Live test log"><table><thead><tr><th>Case</th><th>Test</th><th>Live result</th><th>Date</th><th>First reply (ms)</th></tr></thead><tbody id="live"></tbody></table></div></section>
+<section><h2>Same order, fault and slot. Only the answer changes. <span class="tag">Simulated</span></h2><div class="pair" id="pair"></div></section>
+<section><h2>Call records</h2>
+<div class="bar"><label>Show <select id="filter"><option value="">All outcomes</option></select></label><label>Import call JSON <input type="file" id="file" accept=".json"></label><button id="export">Export flagged calls</button></div>
+<p id="msg" role="status"></p>
+<div class="cols"><nav class="queue card" id="queue" aria-label="Calls"></nav><article class="card" id="detail"></article></div></section>
+</main>
+<script src="traces.js"></script>
+<script>
+const $=id=>document.getElementById(id), el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+// Spoken or written phones, pincodes and order digits: 6+ digits, even when spaced out.
+const redact=s=>s.replace(/\d(?:[ ,-]?\d){5,}/g,'[hidden]');
+let imported=load('imported',[]), flags=load('flags',{}), selected=0;
+const LIVE=window.LIVE??[], isLocal=c=>c.source==='Local script';
+const tag=c=>el('span',isLocal(c)?'Simulated':'Imported','tag');
+const calls=()=>[...(window.TRACES??[]),...imported];
+const outcome=t=>{const r=n=>t.find(e=>e.tool===n&&e.result?.created);
+ return r('book_replacement')?'Replacement booked':r('raise_ticket')?(t.some(e=>e.event==='call_end')?'Ticket created, call ended automatically':'Ticket created, call end unknown'):'No transaction'};
+function timeline(t){const o=el('ol');t.forEach(e=>{const li=el('li');
+ if(e.tool){li.className='tool'+(/^(book|raise)/.test(e.tool)?' act':'');li.textContent=`${e.tool} → ${e.result?.error??e.result?.reason??e.result?.status??'result unknown'}${e.result?.replacement_id?' '+e.result.replacement_id:''}${e.result?.ticket_id?' '+e.result.ticket_id:''}`}
+ else if(e.event)li.textContent=e.event.replace('_',' ');
+ else li.append(el('b',e.user!=null?'Caller':'Agent'),e.user??e.agent??'Unknown event');o.append(li)});return o}
+function draw(){
+ const all=calls(), kinds=[...new Set(all.map(c=>outcome(c.trace)))], f=$('filter').value;
+ $('filter').replaceChildren(new Option('All outcomes',''),...kinds.map(k=>new Option(`${k} (${all.filter(c=>outcome(c.trace)===k).length})`,k)));$('filter').value=f;
+ $('queue').replaceChildren(...all.map((c,i)=>{if(f&&outcome(c.trace)!==f)return '';const b=el('button',(flags[c.name]?'Flagged: ':'')+c.name);b.prepend(tag(c));b.setAttribute('aria-current',i===selected);b.onclick=()=>{selected=i;draw()};return b}));
+ const c=all[selected];if(!c){$('detail').replaceChildren(el('p','No calls yet. Run npm test or import a call.'));return}
+ const last=c.trace.filter(e=>e.user).at(-1)?.user, tools=c.trace.filter(e=>e.tool).map(e=>e.tool).join(', ');
+ const note=el('textarea');note.value=flags[c.name]??'';note.setAttribute('aria-label','What was wrong with this call');note.placeholder='What was wrong?';
+ const go=el('button',flags[c.name]?'Update flag':'Flag this call');go.onclick=()=>{note.value.trim()?flags[c.name]=redact(note.value.trim()):delete flags[c.name];save('flags',flags);draw()};
+ const bar=el('div',null,'bar');bar.append(go);
+ $('detail').replaceChildren(el('h3',c.name),tag(c),el('p',isLocal(c)?'Local script on a mock API. Not a Bolna call.':'Imported by hand. Check it against Bolna Call History.'),el('div',outcome(c.trace),'out'),el('p',`Caller last said: ${last??'unknown'}. Tools used: ${tools||'none'}.`),timeline(c.trace),note,bar)}
+$('pair').replaceChildren(...calls().filter(c=>/^Consent pair [AB]/.test(c.name)).map(c=>{const d=el('div',null,'card');d.append(el('h3',`${c.name}: ${outcome(c.trace)}`),timeline(c.trace.slice(-4)));return d}));
+const done=LIVE.filter(l=>l.result!=='NOT RUN'), pass=done.filter(l=>l.result==='PASS').length;
+const stat=(n,t,s)=>{const d=el('div',null,'card');d.append(el('strong',n),el('span',t),document.createElement('br'),s);return d};
+$('stats').replaceChildren(
+ stat(done.length?`${pass} of ${done.length}`:'None yet',`live calls passed. ${LIVE.length-done.length} of ${LIVE.length} not run`,el('span','Live','tag live')),
+ stat(String((window.TRACES??[]).length),'scripted calls that follow every rule',el('span','Simulated','tag')));
+$('live').replaceChildren(...LIVE.map(l=>{const tr=el('tr'),td=el('td');td.append(el('span',l.result==='NOT RUN'?'Not run':l.result==='PASS'?'Pass':'Fail',`tag${l.result==='PASS'?' live':l.result==='FAIL'?' fail':''}`));
+ tr.append(el('td',l.case),el('td',l.test),td,el('td',l.date||'—'),el('td',l.latency||'—','n'));return tr}));
+$('filter').onchange=draw;
+$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const j=JSON.parse(redact(await file.text())), list=Array.isArray(j)?j:[j];
+ if(!list.every(c=>typeof c.name==='string'&&Array.isArray(c.trace)))throw 0;
+ const have=new Set(calls().map(c=>c.name)), fresh=list.filter(c=>!have.has(c.name)).map(c=>({name:c.name,trace:c.trace,source:'Manual import'}));
+ imported.push(...fresh);save('imported',imported);$('msg').textContent=`${fresh.length} imported, ${list.length-fresh.length} already here.`;draw()}
+ catch{$('msg').textContent='Could not read that file. It needs a name and a trace list for each call.'}};
+$('export').onclick=()=>{const x=calls().filter(c=>flags[c.name]).map(c=>({...c,flag:flags[c.name]}));if(!x.length){$('msg').textContent='No flagged calls to export.';return}
+ const a=el('a');a.href=URL.createObjectURL(new Blob([redact(JSON.stringify(x,null,1))],{type:'application/json'}));a.download='flagged-calls.json';a.click();$('msg').textContent=`${x.length} exported.`};
+draw();
+</script></body></html>

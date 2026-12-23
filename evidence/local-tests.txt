@@ -1,0 +1,30 @@
+Scripted calls on a mock API. Not Bolna calls. Run 23 December 2026, 11:26 IST
+
+✔ live log: every result is PASS, FAIL or NOT RUN, and results carry a date
+✔ 1 happy path
+✔ 2 wrong pincode, then corrected
+✔ 3 unknown phone
+✔ 4 warranty expired
+✔ 5 water damage not covered, ordinary ticket
+✔ 6 in transit, then cancelled
+✔ 7 replacement already open
+✔ 8 no pickup at pincode
+✔ 9 unlisted slot is never booked; API also rejects it
+✔ 10 "let me think" does not book
+✔ 11 handoff: damaged_on_arrival
+✔ 11 handoff: wrong_item
+✔ 11 handoff: refund_request
+✔ 11 handoff: angry_customer
+✔ 11 handoff: other
+✔ 12 slow reply is called once
+✔ 13 server error: one retry, then offer
+✔ matched consent pair: A books once, B never, C books the new slot
+✔ checker catches known-bad traces
+✔ second identity resets eligibility
+✔ double booking gives one replacement
+✔ ticket failure: no ID, callback or transfer claimed
+✔ all six issues map to the right coverage
+✔ tool files: placeholders match parameters, key is not committed
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0

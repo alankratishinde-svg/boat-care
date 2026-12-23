@@ -1,0 +1,30 @@
+# Allow-list: nothing is published unless it is named here.
+/*
+!/.gitignore
+!/README.md
+!/ARCHITECTURE.md
+!/READINESS.md
+!/SUBMISSION-CHECKLIST.md
+!/package.json
+!/eval-set.csv
+!/bolna/
+!/deck/
+!/evidence/
+!/one-pager/
+!/review/
+!/test/
+# Never publish, wherever they appear
+*.pdf
+.env*
+*.private.*
+*.key
+*.pem
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.webm
+recordings/
+node_modules/
+.DS_Store
+~$*

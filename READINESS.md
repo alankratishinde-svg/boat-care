@@ -1,0 +1,30 @@
+# Readiness
+
+**LOCAL READY: yes. LIVE READY: no. SUBMISSION READY: no.** Last updated 23 December 2026.
+
+| Stage | Status | Evidence | Next action |
+|---|---|---|---|
+| Inputs | PARTIAL | Tool files extracted from the brief text. `templates/`, `preflight.py` and `research.json` were not supplied | None needed |
+| Prompt and tools | PASS (local) | `bolna/`. A test checks that placeholders match parameters | Paste into Bolna |
+| Rules, 13 cases and extras | PASS, 25 of 25 | `evidence/local-tests.txt` | Rerun after any change |
+| Language model simulation | NOT RUN | Ollama is not installed | Bolna Chat covers this |
+| Class API, four lookup tools | PASS, 21 of 21 | `evidence/class-api-lookups.txt`. Real calls on 23 December 2026, compared with the mock. First run had 4 differences, all placeholder warranty dates in the mock, now corrected. Slow record took about 4.6 s | None |
+| Class API, `book_replacement` and `raise_ticket` | NOT RUN | These write data | Test through Bolna |
+| Bolna Chat | NOT RUN | | Run cases in `eval-set.csv` |
+| Bolna Web Call, latency, automatic end | NOT RUN | | Run, listen to the end, fill `eval-set.csv` |
+| Dashboard | PASS (local) | `review/index.html`. Simulated and live results are labelled | Import real calls if wanted |
+| Public repository | See SUBMISSION-CHECKLIST.md | `.gitignore` is an allow-list. Files and history are scanned before each push | |
+| Pitch deck | DRAFT | `deck/boat-care-pitch.pptx`, 10 slides | Fill every `[ADD ...]` and `NOT RUN` |
+
+## Where each case comes from
+
+Cases 1 to 5 are on page 27 of the brief, 6 to 9 on page 28 and 10 to 13 on page 29. Expected tools, forbidden actions and pass rules are in `eval-set.csv`. The matching local tests in `test/cases.test.mjs` start with the same number.
+
+## Choices and known limits
+
+- The handoff is simulated, following the later class clarification. The written brief asks for Transfer Call in case 11.
+- After two failed verifications the agent stops and offers a ticket.
+- Consent is a prompt rule on Bolna. The local checker cannot block a hosted call.
+- The local yes/no check uses a word list. It does not understand language.
+- `raise_ticket` sends an empty `order_id` when none is known. Confirm that the class API accepts it.
+- The callback text for P2 tickets in the mock is invented. The agent must read what the API returns.

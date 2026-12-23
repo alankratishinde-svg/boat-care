@@ -1,0 +1,10 @@
+{
+  "name": "boat-care",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest": "rm -rf one-pager/tools && cp -R bolna/tools bolna/system-prompt.md bolna/opening-line.txt one-pager/ && cp eval-set.csv one-pager/test-log.csv",
+    "test": "node --test test/*.test.mjs",
+    "check-api": "node test/live-api-check.mjs"
+  }
+}
