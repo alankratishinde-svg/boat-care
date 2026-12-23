@@ -1,6 +1,6 @@
 # Bolna setup
 
-The live agent already exists. These files match its tested configuration. Use this page to check it or to rebuild it, not to overwrite it.
+The live agent already exists. These files match its live settings. The latest voice changes have not been tested on a call yet. Use this page to check it or to rebuild it, not to overwrite it.
 
 | Setting | Value |
 |---|---|
@@ -13,7 +13,12 @@ The live agent already exists. These files match its tested configuration. Use t
 | Hangup | By prompt, using [hangup-prompt.txt](hangup-prompt.txt) |
 | Silence limit | 20 seconds |
 | Call limit | 300 seconds |
-| Linear delay | 700 ms, so callers can pause while reading out a number |
+| Linear delay | 1200 ms, so callers can pause while thinking or reading out a number |
+| Welcome message | Starts after 800 ms. "Ignore user speech before welcome message" is on, so an early hello does not cut it off |
+| Voice speed | 0.85 in both languages |
+| Voice buffer | English 200, Hindi 220 |
+| Transcription keywords | Boat, Rockerz, earbuds, neckband, pincode, warranty, replacement, refund |
+| Brand spelling | "Boat" in the prompt and welcome message. The voice reads "boAt" as "bo at" |
 | Words needed to interrupt | 1, so single digits are not ignored |
 
 An older agent with the same name has an ID ending `e326`. Do not use it.

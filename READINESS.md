@@ -23,7 +23,7 @@ Cases 1 to 5 are on page 27 of the brief, 6 to 9 on page 28 and 10 to 13 on page
 ## Choices and known limits
 
 - The handoff is simulated, as the exam team specified. This replaces Transfer Call in case 11.
-- The first voice call failed: the agent cut in and ignored digits given one at a time. Settings and prompt were changed. The fix has not been retested.
+- Two trial voice calls failed. The agent cut in both times, even after the first fix. The pause, voice speed, greeting and prompt were changed again after the second call. Those changes have not been retested.
 - After two failed verifications the agent stops and offers a ticket.
 - Consent is a prompt rule on Bolna. The local checker cannot block a hosted call.
 - The local yes/no check uses a word list. It does not understand language.

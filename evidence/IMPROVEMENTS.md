@@ -50,7 +50,7 @@ At 12:13 PM on 23 December 2026 the agent made one real phone call. It failed. I
 
 | What happened | Cause | Change | Tested again? |
 |---|---|---|---|
-| The agent cut in while the caller read out a number | It waited only 300 ms after a pause | Linear delay raised to 700 ms | No |
+| The agent cut in while the caller read out a number | It waited only 300 ms after a pause | Linear delay raised to 700 ms | Yes, not enough. See the second call |
 | Many single digits never reached the agent | The caller had to say two words to interrupt. Bolna marked shorter speech "Not sent to agent" | Limit lowered to one word | No |
 | It kept asking for the whole number again | The prompt did not say how to handle a number given in pieces | It now joins the pieces and says only "Go on" | No |
 | It did not answer "Where are you calling from?" at first | No rule for this | It now answers that first | No |
@@ -58,6 +58,21 @@ At 12:13 PM on 23 December 2026 the agent made one real phone call. It failed. I
 | The tester did not like the voice | Bulbul v3, Priya | Bulbul v4 Flash, Simran, in English and Hindi | No |
 
 Lowering the limit to one word has a cost: background noise can now interrupt the agent more easily.
+
+## Second voice call
+
+At 12:38 PM the same day a 33-second call, made after the changes above, also failed. The caller hung up. It was not one of the test cases.
+
+| What happened | Likely cause | Change | Tested again? |
+|---|---|---|---|
+| The agent still cut in on short, unfinished phrases | 700 ms was still too short a pause | Linear delay raised to 1200 ms | No |
+| The transcript opened with "Airdopes", which made no sense there | Possibly the product names in the transcription keywords | Airdopes and other names removed from the list. Riya now asks again when words make no sense | No |
+| Speech was too fast | Voice speed 1 and an English buffer of 40 | Speed 0.85 in both languages, English buffer 200 | No |
+| It said "bo at" for boAt | The voice reads the capital A as a new word | Spelled "Boat" wherever Riya speaks | No |
+| It asked for a mobile number before hearing the problem | The welcome message asked for it | Riya now greets the caller, asks how she can help, and asks for the number later | No |
+| It felt cold and scripted | The prompt mostly listed rules | Riya now responds to what the caller said first, with one fitting line of empathy | No |
+
+A longer pause has a cost: every reply starts about half a second later than before.
 
 ## Still unproven
 
