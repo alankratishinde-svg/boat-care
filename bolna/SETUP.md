@@ -14,7 +14,7 @@ The live agent already exists. These files match its live settings. The latest v
 | Silence limit | 20 seconds |
 | Call limit | 300 seconds |
 | Linear delay | 900 ms, so callers can pause while thinking or reading out a number |
-| Welcome message | "Hello?" with no delay. Riya gives the full greeting after the caller says hello. Bolna does not allow a blank welcome message. "Ignore user speech before welcome message" is off, so an early hello is heard |
+| Welcome message | "Hi, welcome to Boat Care! I'm Riya, your voice assistant. How can I help you today?" with no delay. The prompt tells Riya not to greet again. "Ignore user speech before welcome message" is off, so an early hello is heard |
 | Voice speed | 0.95 in both languages |
 | Voice buffer | English 200, Hindi 220 |
 | Transcription keywords and context | Both empty. With product names listed, noise was written down as those names |

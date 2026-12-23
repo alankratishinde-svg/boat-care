@@ -99,6 +99,8 @@ At 12:45 PM a 49-second call, made in a noisy place, failed. The caller hung up.
 | The caller did not like how she spoke | Voice choice and stiff wording | English voice changed from Simran to Amelia, with everyday wording | No |
 | Her answers were rigid | Prompt rules, and possibly the older small model | GPT-4.1 mini replaced by GPT-5.4 mini, at the same listed price per minute | No |
 
+After this call the tester also asked for a proper welcome message. "Hello?" was replaced with a full greeting that plays at the start, and the prompt now tells her not to greet twice. This has not been retested.
+
 ## Still unproven
 
 The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini. The current prompt and model have not been run in Chat or by voice yet.
