@@ -74,6 +74,20 @@ At 12:38 PM the same day a 33-second call, made after the changes above, also fa
 
 A longer pause has a cost: every reply starts about half a second later than before.
 
+## Third voice call
+
+At 12:45 PM a 49-second call, made in a noisy place, failed. The caller hung up. It was not one of the test cases. The transcript kept showing "Rockerz", even mid-conversation, and Riya answered as if the caller owned one. She also switched to Hindi and back.
+
+| What happened | Likely cause | Change | Tested again? |
+|---|---|---|---|
+| Noise was written down as "Rockerz" again and again | The name was still in the transcription keywords. Only some names had been removed after the second call | Keywords and context emptied | No |
+| She responded to background sounds | Noise cancellation was off, and Bolna was playing office sounds into the call | Noise cancellation on at 85%, office sounds off, two words needed to interrupt | No |
+| She switched to Hindi by herself | Automatic language detection reacted to misheard speech | She changes language only when the caller asks or agrees | No |
+| She built answers on misheard words | The prompt had grown by patches and had no clear rule for noise | Prompt rewritten in short sections. Truth rules come first, then noise rules | No |
+| The tester wanted to say hello first | The full greeting played at once | She picks up with "Hello?" and greets after the caller speaks | No |
+
 ## Still unproven
+
+The Chat results on this page came from the earlier prompt. The rewritten prompt has not been run in Chat or by voice yet.
 
 No test case has been run by voice yet. That leaves a successful booking, a successful ticket, spoken order numbers, sound quality, the automatic end of a call and reply speed.

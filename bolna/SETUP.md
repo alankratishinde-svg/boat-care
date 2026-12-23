@@ -9,17 +9,19 @@ The live agent already exists. These files match its live settings. The latest v
 | Speech to text | Sarvam Saaras v4 |
 | Language model | OpenAI GPT-4.1 mini, temperature 0.2, up to 250 output tokens |
 | Text to speech | Sarvam Bulbul v4 Flash. English: Simran (Customer). Hindi: Simran (Customer) [code-mixed] |
-| Languages | English by default, Hindi by request or detection, Hinglish through the prompt |
+| Languages | Starts in English. Moves to Hindi only when the caller asks for it or agrees to it |
 | Hangup | By prompt, using [hangup-prompt.txt](hangup-prompt.txt) |
 | Silence limit | 20 seconds |
 | Call limit | 300 seconds |
 | Linear delay | 1200 ms, so callers can pause while thinking or reading out a number |
-| Welcome message | Starts after 800 ms. "Ignore user speech before welcome message" is on, so an early hello does not cut it off |
+| Welcome message | "Hello?" with no delay. Riya gives the full greeting after the caller says hello. Bolna does not allow a blank welcome message. "Ignore user speech before welcome message" is off, so an early hello is heard |
 | Voice speed | 0.85 in both languages |
 | Voice buffer | English 200, Hindi 220 |
-| Transcription keywords | Boat, Rockerz, earbuds, neckband, pincode, warranty, replacement, refund |
+| Transcription keywords and context | Both empty. With product names listed, noise was written down as those names |
+| Noise cancellation | On, 85% |
+| Ambient noise | None |
 | Brand spelling | "Boat" in the prompt and welcome message. The voice reads "boAt" as "bo at" |
-| Words needed to interrupt | 1, so single digits are not ignored |
+| Words needed to interrupt | 2, so one noise word does not stop Riya |
 
 An older agent with the same name has an ID ending `e326`. Do not use it.
 
