@@ -86,8 +86,21 @@ At 12:45 PM a 49-second call, made in a noisy place, failed. The caller hung up.
 | She built answers on misheard words | The prompt had grown by patches and had no clear rule for noise | Prompt rewritten in short sections. Truth rules come first, then noise rules | No |
 | The tester wanted to say hello first | The full greeting played at once | She picks up with "Hello?" and greets after the caller speaks | No |
 
+## Fourth voice call
+
+12:53 PM, 1 minute 39 seconds. The caller hung up. The "Hello?" opening worked, and noise did not trigger a reply or a switch to Hindi. No order was checked and nothing was booked.
+
+| What went wrong | Cause | Change | Retested |
+|---|---|---|---|
+| She kept asking for the mobile number, whatever the caller said | The prompt pushed the next step in every reply | New first section: answer the caller first, and never ask for the same detail in two replies in a row | No |
+| She refused when asked to call back later | The prompt did not cover busy callers | She accepts, and offers a choice: call back any time, or a ticket so the team calls | No |
+| "4 times 0" and split digits were not understood, so she asked for all ten again | No rule for repeated or partial digits | Repeated digits are expanded, digits already given are kept, and only the missing part is asked for | No |
+| Speech and replies were too slow | Speed 0.85 and a 1200 ms pause | Speed 0.95 and a 900 ms pause | No |
+| The caller did not like how she spoke | Voice choice and stiff wording | English voice changed from Simran to Amelia, with everyday wording | No |
+| Her answers were rigid | Prompt rules, and possibly the older small model | GPT-4.1 mini replaced by GPT-5.4 mini, at the same listed price per minute | No |
+
 ## Still unproven
 
-The Chat results on this page came from the earlier prompt. The rewritten prompt has not been run in Chat or by voice yet.
+The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini. The current prompt and model have not been run in Chat or by voice yet.
 
 No test case has been run by voice yet. That leaves a successful booking, a successful ticket, spoken order numbers, sound quality, the automatic end of a call and reply speed.

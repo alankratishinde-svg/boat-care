@@ -7,15 +7,15 @@ The live agent already exists. These files match its live settings. The latest v
 | Agent | boAt Care — Riya, ID ending `7151` |
 | Voice engine | Cascaded |
 | Speech to text | Sarvam Saaras v4 |
-| Language model | OpenAI GPT-4.1 mini, temperature 0.2, up to 250 output tokens |
-| Text to speech | Sarvam Bulbul v4 Flash. English: Simran (Customer). Hindi: Simran (Customer) [code-mixed] |
+| Language model | OpenAI GPT-5.4 mini, reasoning effort low, verbosity low, up to 500 output tokens. Temperature is fixed at 1 for this model |
+| Text to speech | Sarvam Bulbul v4 Flash. English: Amelia (Conversational). Hindi: Simran (Customer) [code-mixed] |
 | Languages | Starts in English. Moves to Hindi only when the caller asks for it or agrees to it |
 | Hangup | By prompt, using [hangup-prompt.txt](hangup-prompt.txt) |
 | Silence limit | 20 seconds |
 | Call limit | 300 seconds |
-| Linear delay | 1200 ms, so callers can pause while thinking or reading out a number |
+| Linear delay | 900 ms, so callers can pause while thinking or reading out a number |
 | Welcome message | "Hello?" with no delay. Riya gives the full greeting after the caller says hello. Bolna does not allow a blank welcome message. "Ignore user speech before welcome message" is off, so an early hello is heard |
-| Voice speed | 0.85 in both languages |
+| Voice speed | 0.95 in both languages |
 | Voice buffer | English 200, Hindi 220 |
 | Transcription keywords and context | Both empty. With product names listed, noise was written down as those names |
 | Noise cancellation | On, 85% |
