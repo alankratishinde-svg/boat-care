@@ -8,7 +8,7 @@ The live agent already exists. These files match its live settings. The latest v
 | Voice engine | Cascaded |
 | Speech to text | Sarvam Saaras v4 |
 | Language model | OpenAI GPT-5.4 mini, reasoning effort low, verbosity low, up to 500 output tokens. Temperature is fixed at 1 for this model |
-| Text to speech | Sarvam Bulbul v4 Flash. English: Amelia (Conversational). Hindi: Simran (Customer) [code-mixed] |
+| Text to speech | Sarvam Bulbul v4 Flash. English: Simran (Conversation). Hindi: Simran (Customer) [code-mixed] |
 | Languages | Starts in English. Moves to Hindi only when the caller asks for it or agrees to it |
 | Hangup | By prompt, using [hangup-prompt.txt](hangup-prompt.txt) |
 | Silence limit | 20 seconds |

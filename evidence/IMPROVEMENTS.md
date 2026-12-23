@@ -101,6 +101,10 @@ At 12:45 PM a 49-second call, made in a noisy place, failed. The caller hung up.
 
 After this call the tester also asked for a proper welcome message. "Hello?" was replaced with a full greeting that plays at the start, and the prompt now tells her not to greet twice. This has not been retested.
 
+## Fifth and sixth voice calls
+
+1:03 PM, 8 seconds, and 1:06 PM, 32 seconds. The caller hung up both times. On the sixth call the welcome message played, and she switched to Hindi and back to English when asked, but confirmed each switch twice. The tester reported that the English voice had a strong foreign accent. The voice was changed from Amelia to Simran (Conversation), at the same 0.95 speed. This has not been retested.
+
 ## Still unproven
 
 The Chat results on this page came from an earlier prompt and the earlier model, GPT-4.1 mini. The current prompt and model have not been run in Chat or by voice yet.
